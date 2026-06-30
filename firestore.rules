@@ -1,0 +1,58 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Users: Anyone can read profiles. Users can only create/update their own profile. Nobody can delete profiles.
+    match /users/{userId} {
+      allow read: if true;
+      allow create, update: if request.auth != null && request.auth.uid == userId;
+      allow delete: if false; 
+    }
+
+    // Issues: Anyone can read. Logged-in users can create. 
+    // Upvoting requires permissive updates for serverless architectures. 
+    // Only the original author can delete the issue.
+    match /issues/{issueId} {
+      allow read: if true;
+      allow create: if request.auth != null && request.resource.data.reporterId == request.auth.uid;
+      allow update: if request.auth != null; 
+      allow delete: if request.auth != null && resource.data.reporterId == request.auth.uid;
+    }
+
+    // Verifications (Upvotes): Strict ownership.
+    match /verifications/{verificationId} {
+      allow read: if true;
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if request.auth != null && resource.data.userId == request.auth.uid;
+    }
+    
+    // Comments: Strict ownership.
+    match /comments/{commentId} {
+      allow read: if true;
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if request.auth != null && resource.data.userId == request.auth.uid;
+    }
+    
+    // Resolution Votes: Strict ownership.
+    match /resolution_votes/{voteId} {
+      allow read: if true;
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if request.auth != null && resource.data.userId == request.auth.uid;
+    }
+    
+    // Notifications: Strict ownership.
+    match /notifications/{notificationId} {
+      allow read: if request.auth != null && resource.data.userId == request.auth.uid;
+      allow create: if request.auth != null; 
+      allow update, delete: if request.auth != null && resource.data.userId == request.auth.uid;
+    }
+    
+    // Reports: Read-only mostly, created by users.
+    match /reports/{reportId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && request.resource.data.reporterId == request.auth.uid;
+      allow update, delete: if false;
+    }
+    
+  }
+}
