@@ -29,6 +29,16 @@ Traditional civic reporting is broken. Citizens report the same pothole 50 diffe
 
 ---
 
+## ✨ Features (What Spotlight Offers)
+Beyond the AI capabilities, Spotlight provides a comprehensive suite of tools for community engagement:
+* 🗺️ **Live Geospatial Mapping:** View all reported issues on an interactive, real-time map of your city.
+* 🏆 **Gamified Leaderboard:** Earn points for reporting and verifying issues. Climb the ranks and unlock prestigious community titles like "Top Reporter" or "Rising Star".
+* ✔️ **Community Verification:** Crowdsource problem validation through an upvoting ("Verify") system that syncs in real-time across all clients.
+* 📄 **One-Click PDF Reports:** Generate clean, structured PDF summaries of city-wide issues for offline viewing or official submission.
+* 🌓 **Dark Mode Native:** A stunning, fully responsive UI that looks beautiful on desktop and mobile, day or night.
+
+---
+
 ## 🧠 Agentic Depth (The 4 Pillars of AI)
 Spotlight is not a standard CRUD application with an LLM chat widget bolted on. Gemini is the autonomous "brain" operating across four mission-critical workflows:
 
@@ -45,8 +55,8 @@ Spotlight is not a standard CRUD application with an LLM chat widget bolted on. 
 
 ```mermaid
 graph TD
-    A[Citizen / User] -->|Uploads Image/Video| B(React 19 Frontend)
-    B -->|Compresses Image| C{Gemini 2.5 Flash API}
+    A[Citizen / User] -->|Uploads Image/Video| B[React 19 Frontend]
+    B -->|Compresses Image| C[Gemini 2.5 Flash API]
     C -->|Validates & Categorizes| D[Firestore Database]
     C -->|Cross-references 500m Radius| D
     B -->|Real-time Upvotes| D
