@@ -23,19 +23,9 @@
 
 > "Municipalities don't lack resources; they lack actionable, triaged data."
 
-Traditional civic reporting is broken. Citizens report the same pothole 50 different times with unusable photos and vague descriptions, creating a massive administrative bottleneck for city officials. 
+Traditional civic reporting is broken. Citizens report the same pothole 50 different times with unusable photos and vague descriptions, creating a massive administrative bottleneck for city officials who have to manually sort through the noise. 
 
 **Spotlight** fixes this. By heavily integrating **Google Gemini 2.5 Flash**, Spotlight acts as an autonomous, hyperlocal problem-solving platform. It automatically extracts frames from user videos/photos, analyzes the imagery to detect if it's a valid civic issue, and intelligently prevents duplicate reports using spatial AI clustering. 
-
----
-
-## ✨ Features (What Spotlight Offers)
-Beyond the AI capabilities, Spotlight provides a comprehensive suite of tools for community engagement:
-* 🗺️ **Live Geospatial Mapping:** View all reported issues on an interactive, real-time map of your city.
-* 🏆 **Gamified Leaderboard:** Earn points for reporting and verifying issues. Climb the ranks and unlock prestigious community titles like "Top Reporter" or "Rising Star".
-* ✔️ **Community Verification:** Crowdsource problem validation through an upvoting ("Verify") system that syncs in real-time across all clients.
-* 📄 **One-Click PDF Reports:** Generate clean, structured PDF summaries of city-wide issues for offline viewing or official submission.
-* 🌓 **Dark Mode Native:** A stunning, fully responsive UI that looks beautiful on desktop and mobile, day or night.
 
 ---
 
@@ -48,6 +38,46 @@ Spotlight is not a standard CRUD application with an LLM chat widget bolted on. 
 | 🛡️ **Spatial Anti-Spam** | Gemini cross-references new uploads against all active issues within a 500m radius to aggressively block exact-location duplicate spam. |
 | 📊 **AI Urban Planner** | Feeds live regional civic data into Gemini to dynamically synthesize **Predictive Impact Analysis PDFs** for proactive city planning. |
 | 💬 **Neighborhood AI** | A context-aware chatbot that merges the user's real-time GPS with the live database to answer questions about nearby infrastructure. |
+
+---
+
+## ✨ Deep-Dive Features
+
+### 1. AI-Powered Multimodal Issue Triage
+Instead of forcing users to fill out long, tedious forms, users simply upload an image or video. 
+- **Video Frame Extraction:** If a user uploads a video, Spotlight extracts still frames directly in the browser using HTML5 Canvas.
+- **Gemini Validation:** The image is sent to Gemini 2.5 Flash, which acts as a bouncer. If a user uploads a selfie, Gemini rejects the report. If they upload a pothole, Gemini accepts it.
+- **Auto-Categorization:** Gemini automatically assigns a Category (Roadway, Sanitation, Utilities, Safety, Public Facilities, Environment).
+- **Severity Assessment:** Gemini evaluates the visual hazard to assign a severity score (Low, Medium, High).
+
+### 2. Intelligent Spatial Duplicate Detection
+One of the biggest issues in civic tech is spam. 
+- **Radius Fetching:** When a user attempts to submit a report, Spotlight fetches all active issues within a strict 500-meter radius using the Haversine formula.
+- **Contextual Comparison:** Spotlight bundles the new image and sends it to Gemini alongside descriptions of the nearby issues. Gemini analyzes the visual signature and location data to determine if the new issue is a duplicate. 
+- **Spam Prevention:** If a duplicate is detected, the submission is blocked, and the user is redirected to simply "Upvote" the existing issue instead.
+
+### 3. Predictive AI Urban Planner (Insights Dashboard)
+Spotlight isn't just for reporting; it's a tool for city administrators.
+- **Macro-Analysis:** The Insights Dashboard visualizes city-wide data metrics (Total Issues, Resolution Rates, Top Categories).
+- **Predictive Reports:** Clicking "Generate AI Report" feeds the entire JSON payload of city issues into Gemini. Gemini synthesizes a highly structured HTML report predicting future infrastructure bottlenecks and recommending proactive maintenance.
+- **Native PDF Export:** The HTML is instantly converted to a structured, downloadable PDF using native browser rendering APIs.
+
+### 4. Interactive Geo-Spatial Mapping
+- Powered by `react-leaflet`, Spotlight plots all active issues dynamically on an interactive map.
+- Markers are color-coded based on the AI-assigned severity (Red for High, Yellow for Medium, Green for Low).
+- The map automatically centers on the user's current GPS location.
+
+### 5. Gamification & Community Verification
+To incentivize civic participation, Spotlight turns reporting into a game.
+- **Points System:** Users earn XP for interacting with the platform (e.g., +10 points for reporting a valid issue, +2 points for verifying an existing one).
+- **Dynamic Leaderboard:** A real-time leaderboard ranks the top citizens in the city.
+- **Prestige Badges:** Based on XP and activity, users unlock dynamic titles (e.g., "Rising Star", "Top Reporter", "Civic Legend").
+- **Crowdsourced Validation:** Citizens can view active issues and click "Verify". Once an issue reaches a certain threshold of community upvotes, its status progresses, ensuring that the most critical problems bubble to the top of the queue.
+
+### 6. The Neighborhood AI Assistant
+- A floating chat interface available on every screen.
+- Spotlight injects the user's real-time GPS location and the current state of local issues into the System Prompt.
+- Users can ask natural language questions like: *"Are there any broken streetlights near me?"* or *"What's the status of the pothole on Main Street?"* and the AI will respond conversationally using live database context.
 
 ---
 
@@ -69,9 +99,9 @@ graph TD
 
 ## 🛡️ Security, Stability, & UX Polish
 We engineered Spotlight to look and perform like an enterprise-grade product, not a weekend prototype:
-* **Cinematic UX:** Built with **TailwindCSS v4 (OKLCH)** and **Framer Motion**, featuring a premium animated Splash Screen and ultra-fluid micro-interactions.
-* **Unbreakable Edge-Cases:** Fully wrapped in React Error Boundaries to gracefully catch API quota limits without crashing. Includes smart IP-based location fallbacks if users deny GPS permissions.
-* **Locked-Down DB:** Firebase security rules are strictly written to prevent mass-deletion or unauthorized edits (No `allow read, write: if true;` loopholes).
+* **Cinematic UX:** Built with **TailwindCSS v4 (OKLCH)** and **Framer Motion**, featuring a premium animated Splash Screen and ultra-fluid micro-interactions. Fully responsive Dark Mode native design.
+* **Unbreakable Edge-Cases:** Fully wrapped in React Error Boundaries to gracefully catch API quota limits without crashing. Includes smart IP-based location fallbacks if users deny GPS permissions. Aggressive client-side image compression prevents Firestore payload crashes.
+* **Locked-Down DB:** Firebase security rules are strictly written to enforce ownership. Users can only edit their own profiles, and only authors can delete their issues, preventing mass-deletion or unauthorized edits.
 
 ---
 
